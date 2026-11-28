@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KALAR FLIX Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #070608;
+      --bg-panel: rgba(20, 14, 18, 0.88);
+      --bg-panel-2: rgba(29, 19, 25, 0.94);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-red: rgba(229, 9, 20, 0.36);
+      --accent-red: #e50914;
+      --accent-red-bright: #ff2430;
+      --accent-red-soft: rgba(229, 9, 20, 0.18);
+      --accent-gold: #f5b82e;
+      --kurd-red: #d91e2a;
+      --kurd-white: #f5f5f5;
+      --kurd-sun: #f2b705;
+      --kurd-green: #16803c;
+      --text: #f7f4f5;
+      --muted: #b9aeb3;
+      --font-ui: 'Noto Sans Arabic', Tahoma, "Segoe UI", sans-serif;
+      --font-display: 'Chakra Petch', 'Noto Sans Arabic', sans-serif;
+    }
+
+    #studio-login-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(229, 9, 20, 0.24), transparent 46%),
+        radial-gradient(circle at 82% 80%, rgba(242, 183, 5, 0.11), transparent 42%),
+        linear-gradient(175deg, rgba(10, 7, 10, 0.98) 0%, rgba(7, 6, 8, 0.99) 100%);
+      backdrop-filter: blur(18px);
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    #studio-login-gate.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    body.gate-locked {
+      overflow: hidden;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-red);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78), 0 0 32px rgba(229, 9, 20, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .login-badge {
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(229, 9, 20, 0.15);
+      border: 1px solid rgba(229, 9, 20, 0.38);
+      color: #ffd5d8;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .login-title-wrap {
+      text-align: center;
+    }
+
+    .login-title-wrap h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: #fff;
+    }
+
+    .login-title-wrap p {
+      margin: 5px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .login-error {
+      display: none;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(229, 9, 20, 0.16);
+      border: 1px solid rgba(229, 9, 20, 0.45);
+      color: #ffd0d3;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .login-error.show {
+      display: block;
+    }
+
+    .login-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent-gold);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    
+    .app-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+    }
+
+    .app-switcher-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .app-switcher-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel-2);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      transition: transform 0.14s, border-color 0.2s, background 0.2s, color 0.2s;
+    }
+
+    .nav-pill-btn:hover {
+      border-color: var(--accent-gold);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .nav-pill-btn.active-page {
+      background: linear-gradient(135deg, var(--accent-red-bright) 0%, #b80610 100%);
+      border-color: var(--accent-red);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(229, 9, 20, 0.32);
+    }
+
+    .nav-pill-btn.gold-pill {
+      background: linear-gradient(135deg, #ffd15c 0%, var(--accent-gold) 100%);
+      border-color: var(--accent-gold);
+      color: #140e04;
+    }
+
+    
+    .login-apps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .login-app-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 9px 10px;
+      border-radius: 11px;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--bg-panel-2);
+      color: var(--text);
+      transition: transform 0.14s, border-color 0.2s, background 0.2s;
+    }
+
+    .login-app-link:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+
+    .login-app-link.primary-app {
+      background: rgba(229, 9, 20, 0.16);
+      border-color: var(--border-red);
+      color: #ffd5d8;
+    }
+
+    .login-app-link.gold-app {
+      background: rgba(245, 184, 46, 0.14);
+      border-color: rgba(245, 184, 46, 0.42);
+      color: #ffe28a;
+    }
+
+    .login-tg-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: color 0.18s, transform 0.14s;
+    }
+
+    .login-tg-footer:hover {
+      color: #38bdf8;
+      transform: translateY(-1px);
+    }
+
+    .login-tg-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #38bdf8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-ui);
+      color: var(--text);
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 82% 8%, rgba(229, 9, 20, 0.17), transparent 42%),
+        radial-gradient(circle at 14% 22%, rgba(242, 183, 5, 0.08), transparent 38%),
+        radial-gradient(circle at 50% 96%, rgba(22, 128, 60, 0.09), transparent 45%),
+        linear-gradient(180deg, #090709 0%, #0d090c 50%, #070608 100%);
+      padding: 18px 18px 34px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .cinema-backdrop-ornament {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .cinema-backdrop-ornament::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      inset-inline-end: -120px;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background: repeating-conic-gradient(
+        from -4.2857deg,
+        rgba(242, 183, 5, 0.13) 0deg 8.5714deg,
+        transparent 8.5714deg 17.1428deg
+      );
+      -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.18) 56%, transparent 72%);
+      mask-image: radial-gradient(circle, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.18) 56%, transparent 72%);
+      animation: sunSlowSpin 60s linear infinite;
+    }
+
+    .cinema-backdrop-ornament::after {
+      content: "";
+      position: fixed;
+      bottom: 0;
+      inset-inline: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--kurd-red) 0% 34%, var(--kurd-white) 34% 66%, var(--kurd-green) 66% 100%);
+      opacity: 0.45;
+    }
+
+    @keyframes sunSlowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-red);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(229, 9, 20, 0.12);
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+    }
+
+    .brand h1 span.dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-red-bright);
+      box-shadow: 0 0 12px var(--accent-red);
+      display: inline-block;
+    }
+
+    .kurd-flag-mini {
+      width: 22px;
+      height: 14px;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: inline-flex;
+      flex-direction: column;
+    }
+
+    .kurd-flag-mini span:nth-child(1) { flex: 1; background: var(--kurd-red); }
+    .kurd-flag-mini span:nth-child(2) {
+      flex: 1;
+      background: var(--kurd-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .kurd-flag-mini span:nth-child(2)::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--kurd-sun);
+    }
+    .kurd-flag-mini span:nth-child(3) { flex: 1; background: var(--kurd-green); }
+
+    .brand p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      background: var(--bg-panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      text-align: center;
+      min-width: 94px;
+    }
+
+    .stat b {
+      display: block;
+      font-size: 16px;
+      color: var(--accent-gold);
+    }
+
+    .stat small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-header h2::before {
+      content: "";
+      width: 4px;
+      height: 17px;
+      border-radius: 4px;
+      background: var(--accent-red-bright);
+    }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(10, 7, 9, 0.88);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent-red-bright);
+      box-shadow: 0 0 0 3px var(--accent-red-soft);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel-2);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.2s, border-color 0.2s;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-red-bright) 0%, #b80610 100%);
+      border-color: var(--accent-red);
+      box-shadow: 0 6px 20px rgba(229, 9, 20, 0.35);
+    }
+
+    .btn-primary:hover { background: linear-gradient(135deg, #ff3642 0%, #c80812 100%); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #ffd15c 0%, var(--accent-gold) 100%);
+      border-color: var(--accent-gold);
+      color: #140e04;
+    }
+
+    .btn-ghost:hover { border-color: rgba(245, 184, 46, 0.45); color: #fff; }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: var(--bg-panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .chip.active {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: #140e04;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s, border-color 0.18s;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-red);
+    }
+
+    .poster-wrap {
+      position: relative;
+      height: 245px;
+      background: #120b0e;
+    }
+
+    .poster-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge-rate {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(9, 7, 9, 0.82);
+      backdrop-filter: blur(6px);
+      color: var(--accent-gold);
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .badge-qual {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(229, 9, 20, 0.88);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .card-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .sub-pill {
+      display: inline-block;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      width: fit-content;
+      font-weight: 700;
+    }
+
+    .sub-ok {
+      background: rgba(25, 184, 107, 0.14);
+      color: #8bf5be;
+      border: 1px solid rgba(25, 184, 107, 0.32);
+    }
+
+    .sub-pending {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.32);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .card-actions button {
+      flex: 1;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+
+    pre {
+      margin: 0;
+      background: #080608;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #ffd97d;
+      max-height: 320px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(20, 14, 18, 0.96);
+      color: #fff;
+      border: 1px solid var(--accent-gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body class="gate-locked">
+  <section id="studio-login-gate" aria-label="KALAR FLIX Login">
+    <form class="login-box" id="studioLoginForm" onsubmit="handleLogin(event)">
+      <div class="login-badge">KALAR FLIX • ACCESS GATE</div>
+      <div class="login-title-wrap">
+        <h2>چوونەژوورەوە بۆ KALAR FLIX</h2>
+        <p>کۆدی چوونەژوورەوە بنووسە بۆ کردنەوەی ستۆدیۆ و بەڕێوەبردن</p>
+      </div>
+
+      <div class="field">
+        <label>کۆدی چوونەژوورەوە (Access Code)</label>
+        <input type="password" id="accessCodeInput" placeholder="کۆد بنووسە..." autocomplete="current-password" />
+      </div>
+
+      <div class="login-error" id="loginError"></div>
+
+      <button type="submit" class="btn-primary">چوونەژوورەوە</button>
+
+
+
+      <a class="login-app-link gold-app" href="https://flourishing-lollipop-23fba1.netlify.app/">بەڕێوەبردنی ئەکاونتەکان</a>
+      <a class="login-tg-footer" href="http://t.me/KALAR_FLIX_bot" target="_blank" rel="noopener noreferrer">
+        <span class="login-tg-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.3 1.4.18 1.15 1.28l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></span>
+        <span>@KALAR_FLIX_bot</span>
+      </a>
+    </form>
+  </section>
+
+  <div class="cinema-backdrop-ornament" aria-hidden="true"></div>
+
+  <div class="container">
+
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-title-row">
+          <h1><span class="dot"></span> KALAR FLIX Studio</h1>
+          <span class="kurd-flag-mini" aria-hidden="true"><span></span><span></span><span></span></span>
+        </div>
+        <p>ستۆدیۆی ڕێکخستنی فیلم و زنجیرە و ژێرنووسی کوردی بۆ ئەپڵیکەیشنی <b>KALAR FLIX</b> (JSON)</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="statTotal">0</b><small>کۆی بەرهەم</small></div>
+        <div class="stat"><b id="statMovies">0</b><small>فیلم</small></div>
+        <div class="stat"><b id="statSeries">0</b><small>زنجیرە</small></div>
+        <div class="stat"><b id="statSub">0</b><small>ژێرنووسدار</small></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2 id="formHeading">زیادکردنی بەرهەمی نوێ بۆ KALAR FLIX</h2>
+        <span class="card-meta" id="editHint"></span>
+      </div>
+
+      <div class="grid-form">
+        <div class="field">
+          <label>ناوی فیلم یان زنجیرە</label>
+          <input id="title" placeholder="بۆ نموونە: ئاگری گەرمیان: کۆتایی شەو" />
+        </div>
+        <div class="field">
+          <label>جۆر</label>
+          <select id="type">
+            <option value="فیلم">فیلم</option>
+            <option value="زنجیرە">زنجیرە</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>پۆلێن</label>
+          <input id="genre" placeholder="ئەکشن • هەستبزوێن" />
+        </div>
+        <div class="field">
+          <label>ساڵ</label>
+          <input id="year" placeholder="2026" />
+        </div>
+        <div class="field">
+          <label>هەڵسەنگاندن</label>
+          <input id="rating" placeholder="9.4" />
+        </div>
+        <div class="field">
+          <label>کوالێتی</label>
+          <input id="quality" placeholder="4K HDR" />
+        </div>
+        <div class="field">
+          <label>لینکی پۆستەر (URL)</label>
+          <input id="poster" placeholder="https://..." />
+        </div>
+        <div class="field">
+          <label>لینکی ڤیدیۆ (URL)</label>
+          <input id="video" placeholder="https://.../kalar-flix-movie.mp4" />
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <label>لینکی ژێرنووسی کوردی (.srt / .vtt)</label>
+          <input id="subtitle_url" placeholder="https://.../kalar-flix_ku.srt" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" id="saveBtn" onclick="saveItem()">پاشەکەوتکردن لە لیستی KALAR FLIX</button>
+        <button class="btn-ghost" onclick="cancelEdit()">پاککردنەوەی فۆرم</button>
+        <button class="btn-gold" onclick="downloadJSON()">دابەزاندنی kalar-flix-catalog.json</button>
+        <button class="btn-ghost" onclick="copyJSON()">کۆپیکردنی JSON</button>
+        <button class="btn-ghost" onclick="lockStudio()">قوفڵکردن</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <div class="chips" id="filterChips">
+          <span class="chip active" data-filter="هەموو">هەموو</span>
+          <span class="chip" data-filter="فیلم">فیلمەکان</span>
+          <span class="chip" data-filter="زنجیرە">زنجیرەکان</span>
+          <span class="chip" data-filter="ئەکشن">ئەکشن</span>
+          <span class="chip" data-filter="دراما">دراما</span>
+        </div>
+        <div style="min-width: 220px; flex: 0.5;">
+          <input id="searchInput" placeholder="گەڕان لە ناوەڕۆکی KALAR FLIX..." oninput="render()" />
+        </div>
+      </div>
+
+      <div class="cards" id="cardsGrid"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>دەرچوونی JSON بۆ بەستنەوە بە ئەپڵیکەیشنی KALAR FLIX</h2>
+      </div>
+      <pre id="jsonPreview"></pre>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "kalar_flix_studio_v3";
+    const ACCESS_CODE_KEY = "kalar_flix_access_code_v1";
+    const AUTH_SESSION_KEY = "kalar_flix_auth_ok_v1";
+    const DEFAULT_ACCESS_CODE = "KALAR2026";
+    let activeFilter = "هەموو";
+    let editIndex = null;
+
+    const defaultData = [
+      {
+        id: "kf-1",
+        title: "ئاگری گەرمیان: کۆتایی شەو",
+        type: "فیلم",
+        genre: "ئەکشن • هەستبزوێن",
+        year: "2026",
+        rating: "9.4",
+        quality: "4K HDR",
+        poster: "",
+        video: "",
+        subtitle_url: "https://example.com/kalar-flix/fire-night-ku.srt"
+      },
+      {
+        id: "kf-2",
+        title: "پڕۆتۆکۆڵی سێبەر لە سیروان",
+        type: "فیلم",
+        genre: "هەستبزوێن • دراما",
+        year: "2026",
+        rating: "9.1",
+        quality: "DOLBY 1080p",
+        poster: "",
+        video: "",
+        subtitle_url: "https://example.com/kalar-flix/sirwan-shadow-ku.srt"
+      },
+      {
+        id: "kf-3",
+        title: "قەڵای شێروانە: ٢١ تیشک",
+        type: "زنجیرە",
+        genre: "خەیاڵی زانستی • ئەکشن",
+        year: "2026",
+        rating: "9.3",
+        quality: "IMAX 4K",
+        poster: "",
+        video: "",
+        subtitle_url: ""
+      },
+      {
+        id: "kf-4",
+        title: "دواین پەیام لە کەلارەوە",
+        type: "فیلم",
+        genre: "دراما • وەفاداری",
+        year: "2025",
+        rating: "9.0",
+        quality: "1080p BluRay",
+        poster: "",
+        video: "",
+        subtitle_url: ""
+      }
+    ];
+
+    let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || defaultData;
+
+    function getAccessCode() {
+      return localStorage.getItem(ACCESS_CODE_KEY) || DEFAULT_ACCESS_CODE;
+    }
+
+    function updateCodeHint() {
+      const code = getAccessCode();
+      document.getElementById("codeStatusHint").textContent = `کۆدی چالاک: ${code}`;
+    }
+
+    function setGateState(locked) {
+      const gate = document.getElementById("studio-login-gate");
+      gate.classList.toggle("unlocked", !locked);
+      document.body.classList.toggle("gate-locked", locked);
+      if (locked) {
+        const inp = document.getElementById("accessCodeInput");
+        inp.value = "";
+        setTimeout(() => inp.focus(), 60);
+      }
+    }
+
+    
+    // Supports checking created username + password from localStorage ('kalarflix_admin_accounts_v2')
+    // or remote JSON URL if configured, while keeping access code support clean.
+    function verifyAccountCredentials(userOrCode, passVal) {
+      const cleanUser = (userOrCode || "").trim();
+      const cleanPass = (passVal || "").trim();
+      if (!cleanUser) return { ok: false, reason: "تکایە یوزەرنەیم یان کۆد بنووسە." };
+
+      // Check created accounts list if password is entered
+      try {
+        const raw = localStorage.getItem("kalarflix_admin_accounts_v2");
+        if (raw) {
+          const list = JSON.parse(raw);
+          if (Array.isArray(list) && cleanPass) {
+            const now = Date.now();
+            const found = list.find(a =>
+              a &&
+              String(a.user || "").toLowerCase() === cleanUser.toLowerCase() &&
+              String(a.pass || "") === cleanPass
+            );
+            if (found) {
+              if (found.disabled) return { ok: false, reason: "ئەم ئەکاونتە ناچالاک کراوە." };
+              if (found.end && Number(found.end) <= now) return { ok: false, reason: "ماوەی ئەم ئەکاونتە بەسەرچووە." };
+              if (found.start && Number(found.start) > now) return { ok: false, reason: "ئەم ئەکاونتە هێشتا دەستی پێ نەکردووە." };
+              return { ok: true, account: found };
+            }
+          }
+        }
+      } catch (e) {}
+
+      // Access code check
+      if (cleanUser === getAccessCode()) {
+        return { ok: true, isAdminCode: true };
+      }
+
+      return { ok: false, reason: "زانیاریی چوونەژوورەوە هەڵەیە، دووبارە هەوڵ بدەرەوە." };
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const entered = document.getElementById("accessCodeInput").value.trim();
+      const err = document.getElementById("loginError");
+      if (!entered) {
+        err.textContent = "تکایە کۆدی چوونەژوورەوە بنووسە.";
+        err.classList.add("show");
+        return;
+      }
+      if (entered !== getAccessCode()) {
+        err.textContent = "کۆدی چوونەژوورەوە هەڵەیە، دووبارە هەوڵ بدەرەوە.";
+        err.classList.add("show");
+        return;
+      }
+      err.classList.remove("show");
+      sessionStorage.setItem(AUTH_SESSION_KEY, "1");
+      setGateState(false);
+      showToast("بەخێربێیت بۆ KALAR FLIX");
+    }
+
+    function lockStudio() {
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      document.getElementById("loginError").classList.remove("show");
+      setGateState(true);
+      showToast("بەرنامە قوفڵ کرا");
+    }
+
+    function changeAccessCode() {
+      const current = prompt("کۆدی ئێستا بنووسە:");
+      if (current === null) return;
+      if (current.trim() !== getAccessCode()) {
+        showToast("کۆدی ئێستا هەڵەیە");
+        return;
+      }
+      const nextCode = prompt("کۆدی نوێی چوونەژوورەوە بنووسە (لانیکەم ٤ پیت یان ژمارە):");
+      if (!nextCode || nextCode.trim().length < 4) {
+        showToast("کۆد دەبێت لانیکەم ٤ پیت یان ژمارە بێت");
+        return;
+      }
+      localStorage.setItem(ACCESS_CODE_KEY, nextCode.trim());
+      updateCodeHint();
+      showToast("کۆدی چوونەژوورەوە نوێ کرایەوە");
+    }
+
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeFilter = chip.dataset.filter;
+        render();
+      });
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    
+    // Syncs online catalog JSON URL if provided, merging/updating catalog items cleanly
+    async function syncOnlineCatalog(catalogUrl) {
+      if (!catalogUrl) return null;
+      try {
+        const res = await fetch(catalogUrl, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          localStorage.setItem("kalar_flix_studio_v3", JSON.stringify(data));
+          return data;
+        }
+      } catch (err) {
+        return null;
+      }
+      return null;
+    }
+
+    function saveItem() {
+      const title = document.getElementById("title").value.trim();
+      if (!title) {
+        showToast("تکایە ناوی فیلم یان زنجیرە بنووسە");
+        return;
+      }
+
+      const payload = {
+        id: editIndex !== null ? items[editIndex].id : "kf-" + Date.now(),
+        title,
+        type: document.getElementById("type").value,
+        genre: document.getElementById("genre").value.trim() || "دراما",
+        year: document.getElementById("year").value.trim() || "2026",
+        rating: document.getElementById("rating").value.trim() || "8.5",
+        quality: document.getElementById("quality").value.trim() || "4K HDR",
+        poster: document.getElementById("poster").value.trim(),
+        video: document.getElementById("video").value.trim(),
+        subtitle_url: document.getElementById("subtitle_url").value.trim()
+      };
+
+      if (editIndex !== null) {
+        items[editIndex] = payload;
+        showToast("بەرهەمەکە لە KALAR FLIX نوێ کرایەوە");
+      } else {
+        items.unshift(payload);
+        showToast("بەرهەمەکە بۆ KALAR FLIX زیاد کرا");
+      }
+
+      cancelEdit();
+      persistAndRender();
+    }
+
+    function startEdit(idx) {
+      editIndex = idx;
+      const m = items[idx];
+      document.getElementById("title").value = m.title || "";
+      document.getElementById("type").value = m.type || "فیلم";
+      document.getElementById("genre").value = m.genre || "";
+      document.getElementById("year").value = m.year || "";
+      document.getElementById("rating").value = m.rating || "";
+      document.getElementById("quality").value = m.quality || "";
+      document.getElementById("poster").value = m.poster || "";
+      document.getElementById("video").value = m.video || "";
+      document.getElementById("subtitle_url").value = m.subtitle_url || "";
+      document.getElementById("formHeading").textContent = "دەستکاریکردنی بەرهەم لە KALAR FLIX";
+      document.getElementById("saveBtn").textContent = "پاشەکەوتکردنی گۆڕانکاری";
+      document.getElementById("editHint").textContent = `دەستکاری: ${m.title}`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function cancelEdit() {
+      editIndex = null;
+      ["title", "genre", "year", "rating", "quality", "poster", "video", "subtitle_url"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("type").value = "فیلم";
+      document.getElementById("formHeading").textContent = "زیادکردنی بەرهەمی نوێ بۆ KALAR FLIX";
+      document.getElementById("saveBtn").textContent = "پاشەکەوتکردن لە لیستی KALAR FLIX";
+      document.getElementById("editHint").textContent = "";
+    }
+
+    function deleteItem(idx) {
+      items.splice(idx, 1);
+      if (editIndex === idx) cancelEdit();
+      persistAndRender();
+      showToast("بەرهەمەکە سڕایەوە");
+    }
+
+    function persistAndRender() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      render();
+    }
+
+    function render() {
+      document.getElementById("statTotal").textContent = items.length;
+      document.getElementById("statMovies").textContent = items.filter(x => x.type === "فیلم").length;
+      document.getElementById("statSeries").textContent = items.filter(x => x.type === "زنجیرە").length;
+      document.getElementById("statSub").textContent = items.filter(x => x.subtitle_url && x.subtitle_url.trim()).length;
+
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = items.filter(m => {
+        const matchFilter =
+          activeFilter === "هەموو" ||
+          m.type === activeFilter ||
+          (m.genre && m.genre.toLowerCase().includes(activeFilter.toLowerCase()));
+        const matchQuery =
+          !q ||
+          (m.title && m.title.toLowerCase().includes(q)) ||
+          (m.genre && m.genre.toLowerCase().includes(q));
+        return matchFilter && matchQuery;
+      });
+
+      const fallbackImg = "https://via.placeholder.com/320x440/140d11/e50914?text=KALAR+FLIX";
+      document.getElementById("cardsGrid").innerHTML = filtered.map(m => {
+        const realIdx = items.indexOf(m);
+        const hasSub = m.subtitle_url && m.subtitle_url.trim().length > 0;
+        return `
+          <div class="card">
+            <div class="poster-wrap">
+              <img src="${m.poster || fallbackImg}" alt="${m.title}" onerror="this.src='${fallbackImg}'" />
+              <span class="badge-rate">★ ${m.rating}</span>
+              <span class="badge-qual">${m.quality}</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${m.title}</h3>
+              <div class="card-meta">${m.type} • ${m.year}</div>
+              <div class="card-meta">${m.genre}</div>
+              <span class="sub-pill ${hasSub ? 'sub-ok' : 'sub-pending'}">
+                ${hasSub ? 'ژێرنووسی کوردی ئامادەیە' : 'بێ ژێرنووس'}
+              </span>
+              <div class="card-actions">
+                <button class="btn-ghost" onclick="startEdit(${realIdx})">دەستکاری</button>
+                <button class="btn-danger" onclick="deleteItem(${realIdx})">سڕینەوە</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("jsonPreview").textContent = JSON.stringify(items, null, 2);
+    }
+
+    function downloadJSON() {
+      const blob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "kalar-flix-catalog.json";
+      a.click();
+      showToast("فایلی kalar-flix-catalog.json دابەزی");
+    }
+
+    function copyJSON() {
+      navigator.clipboard.writeText(JSON.stringify(items, null, 2)).then(() => {
+        showToast("کۆدی JSON کۆپی کرا");
+      });
+    }
+
+    updateCodeHint();
+    setGateState(sessionStorage.getItem(AUTH_SESSION_KEY) !== "1");
+    render();
+  </script>
+</body>
+</html>
