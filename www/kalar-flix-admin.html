@@ -46,7 +46,6 @@ body.gate-locked{overflow:hidden}
 <div class="field"><label for="accessCodeInput">کۆدی چوونەژوورەوە (Access Code)</label><input type="password" id="accessCodeInput" placeholder="کۆد بنووسە..." autocomplete="current-password"></div>
 <div class="login-error" id="loginError"></div>
 <button class="primary" type="submit">چوونەژوورەوە</button>
-<a class="login-app-link accent-app" href="https://tiny-mandazi-35157b.netlify.app/">ستۆدیۆی ناوەڕۆک</a>
 <a class="login-tg-footer" href="http://t.me/KALAR_FLIX_bot" target="_blank" rel="noopener noreferrer">
 <span class="login-tg-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.3 1.4.18 1.15 1.28l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></span>
 <span>@KALAR_FLIX_bot</span>
@@ -54,7 +53,6 @@ body.gate-locked{overflow:hidden}
 </form>
 </section>
 <main class="wrap">
-<header><div class="brand"><div class="logo">KF</div><div>KALAR <span class="flix">FLIX</span></div></div><div class="header-actions"><a class="headbtn" href="http://t.me/KALAR_FLIX_bot" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.3 1.4.18 1.15 1.28l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg><span>@KALAR_FLIX_bot</span></a><a class="headbtn" href="https://tiny-mandazi-35157b.netlify.app/">ستۆدیۆی ناوەڕۆک</a><button type="button" class="headbtn" onclick="lockStudio()">قوفڵکردن</button><button type="button" class="headbtn" onclick="refreshDashboard()">نوێکردنەوە</button><button type="button" class="headbtn" onclick="exportBackup()">هەڵگرتنی Backup</button><label class="headbtn importbtn">بارکردنی Backup<input type="file" id="importFile" accept="application/json,.json" hidden onchange="importBackup(event)"></label></div></header>
 <section class="hero"><div class="kicker">سیستەمی بەڕێوەبردنی ئەکاونت</div><h1>دەستگەیشتن بە <span style="color:var(--red2)">KALAR FLIX</span> بەڕێوەبەرە</h1><p>ئەکاونت دروست بکە، بەرواری دەستپێک و کۆتایی دیاری بکە، سنووری ئامێر بنووسە و هەموو یوزەرەکان لە شوێنێکی ڕێک بەڕێوەببە.</p></section>
 <section class="stats"><div class="stat"><div class="stat-label">کۆی ئەکاونتەکان</div><div class="stat-num" id="total">0</div></div><div class="stat"><div class="stat-label">ئەکاونتی چالاک</div><div class="stat-num" id="activeCount">0</div></div><div class="stat"><div class="stat-label">ناچالاک / بەسەرچوو</div><div class="stat-num red" id="inactive">0</div></div></section>
 <div class="layout"><section class="card"><h2>＋ دروستکردنی ئەکاونت</h2><form id="createForm">
